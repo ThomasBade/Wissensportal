@@ -1,6 +1,6 @@
 ---
 title: "ISO/IEC 42001 im Knowledge Graph: KI-Governance semantisch einordnen"
-url: https://thomasbade.github.io/website/beitrag-iso-iec-42001.html
+url: https://thomasbade.github.io/Wissensportal/beitrag-iso-iec-42001.html
 seo_score: 82
 geo_score: 54
 ai_overview_probability: 51

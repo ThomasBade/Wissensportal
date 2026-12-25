@@ -25,7 +25,7 @@ TOPICS = {
     "Knowledge Graph": ["knowledge graph", "wissensgraph"],
     "Medizinprodukte": ["medizinprodukt", "risiko"],
 }
-DOMAINS = ("thomas-bade.de", "thomasbade.github.io/website")
+DOMAINS = ("thomas-bade.de", "thomasbade.github.io/Wissensportal")
 
 
 def main() -> int:

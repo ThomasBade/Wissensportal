@@ -1,12 +1,13 @@
 {
-  "buildId": "tbkg-20261021-9cf1745b",
-  "generatedAt": "2026-10-21T08:39:35+00:00",
+  "buildId": "tbkg-20261225-10b8991d",
+  "generatedAt": "2026-12-25T16:35:54Z",
   "generator": "tbkg-static-pipeline/2.0.0",
   "schemaVersion": "2.0.0",
   "source": {
-    "repository": "https://github.com/ThomasBade/website",
+    "repository": "https://github.com/ThomasBade/Wissensportal",
     "branch": "main",
-    "pageCount": 55
+    "pageCount": 55,
+    "basedOnCommit": "f4e0c6fbf9dc0b58e3c87fc0cf7c4d2d8d956f72"
   },
   "quality": {
     "nodeCount": 229,
@@ -16,11 +17,11 @@
   "artifacts": [
     {
       "path": "pages.json",
-      "sha256": "e4eed90fd0029f523cede8ed33f16b50dfb3b1b85a3bed4b76ee23d1f296df8d"
+      "sha256": "d0a8fec1d8930413cd7d43ed98514c2bb1f39520859944aa5f7e7670cb49ea55"
     },
     {
       "path": "graph.json",
-      "sha256": "cab413a68635262d61ac86884d8113fb79a20f011da9b141eb98bd9560b20ce6"
+      "sha256": "10b8991d6af13f047803bdf01e7a4114db152f8ff9ee46716ec264ec2438130b"
     },
     {
       "path": "vocabulary.json",
@@ -32,11 +33,11 @@
     },
     {
       "path": "dataset.jsonld",
-      "sha256": "4324c4ab9e26ad7f5258687c940185acfbafb724a2326edaa83b37c5f53ff2a5"
+      "sha256": "b744926b957119d5bbab20ee251173c4314afc2cb86923dbbe163dfe08dc3361"
     },
     {
       "path": "graph.ttl",
-      "sha256": "b19dc98d1da08d6cf983a1274d57b25e08632e0d607a491e450b3065eca03cf6"
+      "sha256": "89d23ffe9b5ece57146d2fe704990a6380a71824b4704f979e7f0e472f489338"
     },
     {
       "path": "schemas/graph.schema.json",
@@ -50,5 +51,10 @@
       "path": "schemas/knowledge-graph.shacl.ttl",
       "sha256": "cf3e8e8aba8581bb984e1ba5a2b49a9fde7959d1f19c1d46332c1c710644cb59"
     }
-  ]
+  ],
+  "migration": {
+    "type": "reference-normalization",
+    "sourceGraphGeneratedAt": "2026-10-21T08:39:35+00:00",
+    "contentReExtracted": false
+  }
 }

@@ -73,6 +73,40 @@ def validate_local_images() -> int:
     return checked
 
 
+
+def validate_migration_references(pages, data_root: Path) -> None:
+    import re
+    # Build former path from segments so this guard does not match itself.
+    previous = "web" + "site"
+    stale = re.compile(
+        r"(?:ThomasBade/" + previous + r"|thomasbade\\.github\\.io/" + previous
+        + r")(?=\\.git(?:[^a-z0-9._-]|$)|[^a-z0-9._-]|$)", re.IGNORECASE
+    )
+    text_suffixes = {".html", ".md", ".txt", ".json", ".jsonld", ".ttl", ".xml", ".py", ".ts", ".js", ".yml", ".yaml", ".sh", ".cff", ".css", ".toml", ".ini", ".cfg", ".csv", ".svg"}
+    found = []
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or ".git" in path.relative_to(ROOT).parts:
+            continue
+        if path.suffix.lower() not in text_suffixes and path.name not in {".htaccess", ".gitignore"}:
+            continue
+        if stale.search(path.read_text(encoding="utf-8", errors="replace")):
+            found.append(str(path.relative_to(ROOT)))
+    if found:
+        raise SystemExit("Obsolete repository references: " + ", ".join(sorted(found)))
+
+    sitemap = ElementTree.parse(ROOT / "sitemap.xml")
+    kg_sitemap = ElementTree.parse(ROOT / "knowledge-graph" / "sitemap-kg.xml")
+    urls = {node.text for node in sitemap.findall(".//{*}loc")}
+    kg_urls = {node.text for node in kg_sitemap.findall(".//{*}loc")}
+    for page in pages:
+        canonical = page["canonical"]
+        if canonical not in urls and canonical not in kg_urls:
+            raise SystemExit(f"Missing canonical graph page in sitemaps: {canonical}")
+        export = json.loads((data_root / "exports" / f"{page['slug']}.json").read_text(encoding="utf-8"))
+        if export.get("id") != page["id"] or export.get("url") != page["url"] or export.get("canonical") != canonical:
+            raise SystemExit(f"Page export reference mismatch: {page['slug']}")
+
+
 def main() -> None:
     missing = [name for name in REQUIRED_ROOT_FILES if not (ROOT / name).is_file()]
     if missing:
@@ -91,8 +125,8 @@ def main() -> None:
         (ROOT / "knowledge-graph" / "data" / "pages.json").read_text(encoding="utf-8")
     )
     page_count = len(pages) if isinstance(pages, list) else len(pages.get("pages", []))
-    if page_count != 55:
-        raise SystemExit(f"Expected 55 page records, found {page_count}")
+    if page_count == 0:
+        raise SystemExit("No page records")
 
     data_root = ROOT / "knowledge-graph" / "data"
     missing_kg = [name for name in REQUIRED_KG_FILES if not (data_root / name).is_file()]
@@ -103,6 +137,12 @@ def main() -> None:
     vocabulary = json.loads((data_root / "vocabulary.json").read_text(encoding="utf-8"))
     relation_types = {item["id"] for item in vocabulary["relations"]}
     node_ids = {node["id"] for node in graph["nodes"]}
+    if len(node_ids) != len(graph["nodes"]):
+        raise SystemExit("Duplicate graph node ID")
+    page_ids = {page["id"] for page in pages}
+    graph_page_ids = {node["id"] for node in graph["nodes"] if node["type"] == "page"}
+    if len(page_ids) != page_count or graph_page_ids != page_ids or graph["meta"].get("page_count") != page_count:
+        raise SystemExit("Page inventory and graph metadata are inconsistent")
     node_uris = {node.get("uri") for node in graph["nodes"]}
     if None in node_uris or len(node_uris) != len(graph["nodes"]):
         raise SystemExit("Every graph node must have a unique stable URI")
@@ -137,6 +177,10 @@ def main() -> None:
                 raise SystemExit(f"Missing page export: {relative}")
 
     manifest = json.loads((data_root / "build-manifest.json").read_text(encoding="utf-8"))
+    if manifest["source"].get("repository") != "https://github.com/ThomasBade/Wissensportal":
+        raise SystemExit("Unexpected manifest source repository")
+    if manifest["source"].get("pageCount") != page_count or manifest["quality"].get("nodeCount") != len(graph["nodes"]) or manifest["quality"].get("edgeCount") != len(graph["edges"]):
+        raise SystemExit("Manifest counts do not match graph")
     for artifact in manifest["artifacts"]:
         path = data_root / artifact["path"]
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -148,6 +192,7 @@ def main() -> None:
         raise SystemExit("Missing static agent API index")
     json.loads(api_index.read_text(encoding="utf-8"))
 
+    validate_migration_references(pages, data_root)
     image_count = validate_local_images()
     print(
         f"Validated {len(json_files)} JSON files, sitemap.xml, "

@@ -240,6 +240,7 @@ for edge in graph["edges"]:
 graph["meta"].update({
     "generated_at": generated_at,
     "schema_version": VERSION,
+    "page_count": len(pages),
     "method": "controlled static semantic pipeline v2",
     "inference_policy": "No unreviewed inferred edge is published as fact.",
     "metrics": {"degreeCentrality": {"algorithm": "undirected degree divided by maximum observed degree"}},
@@ -377,7 +378,7 @@ manifest = {
     "generatedAt": generated_at,
     "generator": f"tbkg-static-pipeline/{VERSION}",
     "schemaVersion": VERSION,
-    "source": {"repository": "https://github.com/ThomasBade/website", "branch": "main", "pageCount": len(pages)},
+    "source": {"repository": "https://github.com/ThomasBade/Wissensportal", "branch": "main", "pageCount": len(pages)},
     "quality": {"nodeCount": len(graph["nodes"]), "edgeCount": len(graph["edges"]), "inferredPublished": 0},
     "artifacts": [
         {"path": path, "sha256": hashlib.sha256((DATA / path).read_bytes()).hexdigest()}

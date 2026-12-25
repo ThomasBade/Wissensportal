@@ -7,7 +7,7 @@
         "C:/ABSOLUTER/PFAD/mcp-server-thomas-bade/mcp-server-thomas-bade.ts"
       ],
       "env": {
-        "TBKG_BASE_URL": "https://thomasbade.github.io/website/knowledge-graph"
+        "TBKG_BASE_URL": "https://thomasbade.github.io/Wissensportal/knowledge-graph"
       }
     }
   }

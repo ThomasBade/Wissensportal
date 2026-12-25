@@ -55,7 +55,7 @@
     "about": {
       "@type": "SoftwareSourceCode",
       "name": "Thomas Bade Knowledge Graph & GEO Platform",
-      "codeRepository": "https://github.com/ThomasBade/website/",
+      "codeRepository": "https://github.com/ThomasBade/Wissensportal/",
       "programmingLanguage": "HTML",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "author": { "@type": "Person", "name": "Thomas Bade", "url": "https://www.thomas-bade.de" }
@@ -158,9 +158,9 @@
         <div class="alert alert-ci rounded-4 mb-3">
           <div class="fw-semibold mb-2"><i class="bi bi-lightbulb me-1"></i>Kurz zusammengefasst</div>
           <ul class="mb-0" style="font-size:0.95rem;">
-            <li>Alle Fachseiten von thomas-bade.de liegen als offener Quellcode im GitHub-Repository <a href="https://github.com/ThomasBade/website/" target="_blank" rel="noopener">ThomasBade/website</a>.</li>
+            <li>Alle Fachseiten von thomas-bade.de liegen als offener Quellcode im GitHub-Repository <a href="https://github.com/ThomasBade/Wissensportal/" target="_blank" rel="noopener">ThomasBade/Wissensportal</a>.</li>
             <li>Zusätzlich enthält das Repository einen Knowledge Graph mit maschinenlesbaren Daten (JSON, JSON-LD, Markdown) unter <code>knowledge-graph/data/</code>.</li>
-            <li>Eine automatisch aktualisierte Spiegelversion läuft über GitHub Pages unter <a href="https://thomasbade.github.io/website/" target="_blank" rel="noopener">thomasbade.github.io/website</a>; inhaltlich maßgeblich bleibt <a href="https://www.thomas-bade.de">www.thomas-bade.de</a>.</li>
+            <li>Eine automatisch aktualisierte Spiegelversion läuft über GitHub Pages unter <a href="https://thomasbade.github.io/Wissensportal/" target="_blank" rel="noopener">thomasbade.github.io/Wissensportal</a>; inhaltlich maßgeblich bleibt <a href="https://www.thomas-bade.de">www.thomas-bade.de</a>.</li>
           </ul>
         </div>
 
@@ -168,7 +168,7 @@
 
         <hr class="hr-ci">
         <h2>Was ist im Repository enthalten?</h2>
-        <p>Das GitHub-Repository <a href="https://github.com/ThomasBade/website/" target="_blank" rel="noopener">github.com/ThomasBade/website</a> enthält den vollständigen statischen Quellcode der Website:</p>
+        <p>Das GitHub-Repository <a href="https://github.com/ThomasBade/Wissensportal/" target="_blank" rel="noopener">github.com/ThomasBade/Wissensportal</a> enthält den vollständigen statischen Quellcode der Website:</p>
         <div class="table-responsive">
           <table class="table table-borderless dev-table">
             <tbody>
@@ -189,25 +189,25 @@
 
         <h3>1. Repository klonen oder forken</h3>
         <p>Der Quellcode lässt sich lokal auslesen, durchsuchen oder als Fork weiterverwenden:</p>
-        <div class="dev-code">git clone https://github.com/ThomasBade/website.git</div>
+        <div class="dev-code">git clone https://github.com/ThomasBade/Wissensportal.git</div>
 
         <h3 class="mt-4">2. Maschinenlesbare Daten auswerten</h3>
         <p>Statt HTML zu parsen, können die strukturierten Exporte im Knowledge Graph direkt eingelesen werden – z.&nbsp;B. für eigene Suchindizes, Chatbots, Vergleichstools oder Forschungszwecke:</p>
-        <div class="dev-code">fetch('https://raw.githubusercontent.com/ThomasBade/website/main/knowledge-graph/data/pages.json')<br>&nbsp;&nbsp;.then(r =&gt; r.json())<br>&nbsp;&nbsp;.then(pages =&gt; console.log(pages));</div>
+        <div class="dev-code">fetch('https://raw.githubusercontent.com/ThomasBade/Wissensportal/main/knowledge-graph/data/pages.json')<br>&nbsp;&nbsp;.then(r =&gt; r.json())<br>&nbsp;&nbsp;.then(pages =&gt; console.log(pages));</div>
         <p class="mt-2">Ergänzend liegen die Seiten auch als JSON-LD-, JSON- und Markdown-Kurzfassungen vor – nützlich, um zitierfähige Auszüge direkt weiterzuverarbeiten, ohne HTML parsen zu müssen.</p>
 
         <h3 class="mt-4">3. GitHub-Pages-Spiegel nutzen</h3>
-        <p>Unter <a href="https://thomasbade.github.io/website/" target="_blank" rel="noopener">thomasbade.github.io/website</a> läuft eine automatisch aktualisierte Kopie der Website, inklusive Knowledge-Graph-Dashboard unter <a href="https://thomasbade.github.io/website/knowledge-graph/" target="_blank" rel="noopener">/knowledge-graph/</a>. Praktisch, um Änderungen am Quellcode direkt im Browser zu prüfen, ohne einen eigenen Server aufzusetzen.</p>
+        <p>Unter <a href="https://thomasbade.github.io/Wissensportal/" target="_blank" rel="noopener">thomasbade.github.io/Wissensportal</a> läuft eine automatisch aktualisierte Kopie der Website, inklusive Knowledge-Graph-Dashboard unter <a href="https://thomasbade.github.io/Wissensportal/knowledge-graph/" target="_blank" rel="noopener">/knowledge-graph/</a>. Praktisch, um Änderungen am Quellcode direkt im Browser zu prüfen, ohne einen eigenen Server aufzusetzen.</p>
 
         <h3 class="mt-4">4. Automatisierung nachvollziehen</h3>
         <p>Veröffentlichung und Deployment laufen über GitHub Actions (<code>.github/workflows/</code>): Jede Änderung am <code>main</code>-Branch löst automatisch einen neuen Build und ein Deployment auf GitHub Pages aus. Der Workflow selbst ist im Repository einsehbar.</p>
 
         <h3 class="mt-4">5. Inhalte korrekt zitieren</h3>
-        <p>Für akademische oder redaktionelle Zwecke liegt eine maschinenlesbare Zitierangabe in <a href="https://github.com/ThomasBade/website/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a> vor (GitHub-Zitierfunktion). Autor ist Thomas Bade, maßgeblich für Inhalte bleibt die jeweilige kanonische URL unter <code>www.thomas-bade.de</code>.</p>
+        <p>Für akademische oder redaktionelle Zwecke liegt eine maschinenlesbare Zitierangabe in <a href="https://github.com/ThomasBade/Wissensportal/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a> vor (GitHub-Zitierfunktion). Autor ist Thomas Bade, maßgeblich für Inhalte bleibt die jeweilige kanonische URL unter <code>www.thomas-bade.de</code>.</p>
 
         <hr class="hr-ci">
         <h2>Nutzungshinweise</h2>
-        <p>Quellcode und Knowledge-Graph-Daten dieses Repositories stehen unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener license">CC BY-NC-SA 4.0</a> (Namensnennung – nicht kommerziell – Weitergabe unter gleichen Bedingungen). Das heißt: Teilen, Kopieren und Bearbeiten ist erlaubt, sofern der Urheber genannt wird, die Nutzung nicht kommerziell ist und eigene Bearbeitungen unter derselben Lizenz weitergegeben werden. Details in <a href="https://github.com/ThomasBade/website/blob/main/LICENSE.md" target="_blank" rel="noopener">LICENSE.md</a>. Für kommerzielle Nutzung außerhalb dieser Lizenz wenden Sie sich bitte an <a href="mailto:tb@thomas-bade.de">tb@thomas-bade.de</a>. Fachliche Aussagen auf den einzelnen Seiten sind stets anhand der dort genannten Primärquellen zu prüfen; die Plattform bietet Fachinformation, keine Rechts- oder Medizinberatung.</p>
+        <p>Quellcode und Knowledge-Graph-Daten dieses Repositories stehen unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener license">CC BY-NC-SA 4.0</a> (Namensnennung – nicht kommerziell – Weitergabe unter gleichen Bedingungen). Das heißt: Teilen, Kopieren und Bearbeiten ist erlaubt, sofern der Urheber genannt wird, die Nutzung nicht kommerziell ist und eigene Bearbeitungen unter derselben Lizenz weitergegeben werden. Details in <a href="https://github.com/ThomasBade/Wissensportal/blob/main/LICENSE.md" target="_blank" rel="noopener">LICENSE.md</a>. Für kommerzielle Nutzung außerhalb dieser Lizenz wenden Sie sich bitte an <a href="mailto:tb@thomas-bade.de">tb@thomas-bade.de</a>. Fachliche Aussagen auf den einzelnen Seiten sind stets anhand der dort genannten Primärquellen zu prüfen; die Plattform bietet Fachinformation, keine Rechts- oder Medizinberatung.</p>
 
         <p class="mt-3">
           <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener license">
@@ -218,11 +218,11 @@
         <hr class="hr-ci">
         <h2>Quellen &amp; weiterführende Links</h2>
         <ul>
-          <li><a href="https://github.com/ThomasBade/website/" target="_blank" rel="noopener">GitHub-Repository: ThomasBade/website <i class="bi bi-box-arrow-up-right"></i></a></li>
-          <li><a href="https://thomasbade.github.io/website/" target="_blank" rel="noopener">GitHub-Pages-Spiegel <i class="bi bi-box-arrow-up-right"></i></a></li>
+          <li><a href="https://github.com/ThomasBade/Wissensportal/" target="_blank" rel="noopener">GitHub-Repository: ThomasBade/Wissensportal <i class="bi bi-box-arrow-up-right"></i></a></li>
+          <li><a href="https://thomasbade.github.io/Wissensportal/" target="_blank" rel="noopener">GitHub-Pages-Spiegel <i class="bi bi-box-arrow-up-right"></i></a></li>
           <li><a href="https://www.thomas-bade.de/knowledge-graph/" target="_blank" rel="noopener">Knowledge Graph &amp; GEO-Dashboard (kanonisch) <i class="bi bi-box-arrow-up-right"></i></a></li>
-          <li><a href="https://github.com/ThomasBade/website/blob/main/README.md" target="_blank" rel="noopener">README.md <i class="bi bi-box-arrow-up-right"></i></a></li>
-          <li><a href="https://github.com/ThomasBade/website/blob/main/METHODOLOGY.md" target="_blank" rel="noopener">METHODOLOGY.md <i class="bi bi-box-arrow-up-right"></i></a></li>
+          <li><a href="https://github.com/ThomasBade/Wissensportal/blob/main/README.md" target="_blank" rel="noopener">README.md <i class="bi bi-box-arrow-up-right"></i></a></li>
+          <li><a href="https://github.com/ThomasBade/Wissensportal/blob/main/METHODOLOGY.md" target="_blank" rel="noopener">METHODOLOGY.md <i class="bi bi-box-arrow-up-right"></i></a></li>
         </ul>
 
       </div>
@@ -248,7 +248,7 @@
             <p><a href="https://www.thomas-bade.eu" target="_blank" rel="noopener"><i class="bi bi-globe me-1"></i>thomas-bade.eu – Zukunftsraum Kommune</a></p>
             <p><a href="https://www.thomas-bade.org" target="_blank" rel="noopener"><i class="bi bi-mortarboard me-1"></i>thomas-bade.org – KI Kompetenz- &amp; Lernportal</a></p>
             <p><a href="https://www.thomas-bade.de/knowledge-graph/" target="_blank" rel="noopener"><i class="bi bi-diagram-3 me-1"></i>Knowledge Graph &amp; GEO-Dashboard</a></p>
-            <p><a href="https://github.com/ThomasBade/website/" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>GitHub-Repository (Entwickler-Tools)</a></p>
+            <p><a href="https://github.com/ThomasBade/Wissensportal/" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>GitHub-Repository (Entwickler-Tools)</a></p>
 
             <p class="footer-label mt-4">Alle KI-Themen</p>
             <p style="font-size:14px; margin-bottom:6px;">

@@ -1,6 +1,6 @@
 ---
 title: "KI in der Prävention – Governance, Bias & Predictive Policing"
-url: https://thomas-bade.de/praevention.html
+url: https://www.thomas-bade.de/praevention.html
 seo_score: 88
 geo_score: 86
 ai_overview_probability: 71

@@ -7,7 +7,7 @@ import {
   ReadResourceRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 
-const BASE_URL = (process.env.TBKG_BASE_URL || "https://thomasbade.github.io/website/knowledge-graph").replace(/\/$/, "");
+const BASE_URL = (process.env.TBKG_BASE_URL || "https://thomasbade.github.io/Wissensportal/knowledge-graph").replace(/\/$/, "");
 
 type JsonObject = Record<string, unknown>;
 type Page = JsonObject & {

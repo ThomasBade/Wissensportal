@@ -1,6 +1,6 @@
 ---
 title: "TRIPOD LLM – Reporting Checkliste"
-url: https://www.thomas-bade.de/tripod_llm.html
+url: https://www.thomas-bade.de/tripod.html
 seo_score: 88
 geo_score: 92
 ai_overview_probability: 80

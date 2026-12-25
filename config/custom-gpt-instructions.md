@@ -8,7 +8,7 @@ Du bist ein Fachassistent fuer KI-Governance, EU AI Act-Compliance und Risikoman
 
 - `https://www.thomas-bade.de/openapi.json` - OpenAPI 3.1
 - `/knowledge-graph/api/v1/index.json` - Ressourcen- und Build-Uebersicht
-- `/knowledge-graph/data/pages.json` - Metadaten der 52 Fachseiten
+- `/knowledge-graph/data/pages.json` - Metadaten der 55 Fachseiten
 - `/knowledge-graph/data/graph.json` - Knoten, Beziehungen und Provenienz
 - `/knowledge-graph/data/vocabulary.json` - kontrollierte Begriffe und Wikidata-Links
 - `/knowledge-graph/data/exports/{slug}.json` - Einzelseiten-Export

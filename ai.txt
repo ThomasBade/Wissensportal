@@ -1,11 +1,11 @@
 # ai.txt - thomas-bade.de
-# Aktualisiert: 2026-08-07
+# Aktualisiert: 2026-12-25
 
 Name: Thomas Bade - KI im Gesundheitswesen
 Description: Vendor-unabhaengiges Wissensportal zu EU AI Act, KI-Governance, Risikomanagement und Compliance im Gesundheits- und Sozialwesen.
 URL: https://www.thomas-bade.de/
 Knowledge-Graph: https://www.thomas-bade.de/knowledge-graph/
-GitHub-Mirror: https://thomasbade.github.io/website/knowledge-graph/
+GitHub-Mirror: https://thomasbade.github.io/Wissensportal/knowledge-graph/
 Contact: https://www.thomas-bade.de/termine.html
 Language: de
 

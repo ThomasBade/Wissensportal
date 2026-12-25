@@ -1,6 +1,6 @@
 ---
 title: "Nursing Informatics – Pflege, Daten und digitale Verantwortung | thomas-bade.de"
-url: https://www.thomas-bade.de/nursing-informatics.html
+url: https://www.thomas-bade.de/nursing.html
 seo_score: 80
 geo_score: 100
 ai_overview_probability: 83

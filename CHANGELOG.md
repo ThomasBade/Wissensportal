@@ -1,5 +1,13 @@
 # Änderungsprotokoll
 
+## Repository-Migration – 2026-12-25
+
+- Repository in `Wissensportal` umbenannt; GitHub- und Pages-Verweise in Quellen, Daten, Exporten und Integrationskonfiguration konsolidiert.
+- Vier kanonische Fachseitenadressen an die bereitgestellte XML-Sitemap angeglichen; Pages-exklusiven Beitrag im KG-Sitemap belassen.
+- 55 Seiten, 229 Knoten und 1.876 Beziehungen konsistent dokumentiert; 20 interaktive Werkzeuge.
+- Manifest-Prüfsummen erneuert und CI-Prüfung auf veraltete Referenzen, Seiteninventar und Exportkonsistenz erweitert.
+- Keine neue fachliche Auswertung; ursprüngliche Extraktionsprovenienz bleibt erhalten.
+
 ## 2.0.0 - 2026-08-06
 
 - Stabile URIs für Seiten- und Begriffsknoten ergänzt.

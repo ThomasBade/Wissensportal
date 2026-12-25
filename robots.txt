@@ -61,4 +61,4 @@ Allow: /
 
 Sitemap: https://www.thomas-bade.de/sitemap.xml
 Sitemap: https://www.thomas-bade.de/knowledge-graph/sitemap-kg.xml
-Sitemap: https://thomasbade.github.io/website/knowledge-graph/sitemap-kg.xml
+Sitemap: https://thomasbade.github.io/Wissensportal/knowledge-graph/sitemap-kg.xml

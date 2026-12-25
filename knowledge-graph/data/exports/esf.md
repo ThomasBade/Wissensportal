@@ -1,6 +1,6 @@
 ---
 title: "KI-Qualifizierung für Erwerbstätige – ESF+ | Thomas Bade"
-url: https://www.thomas-bade.de/esf-ki-qualifizierung.html
+url: https://www.thomas-bade.de/esf.html
 seo_score: 88
 geo_score: 90
 ai_overview_probability: 79
